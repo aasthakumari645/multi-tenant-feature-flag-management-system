@@ -1,6 +1,12 @@
+const { setServers } = require("node:dns");
+const { port, dnsServers } = require("./config/env");
+
+if (dnsServers.length > 0) {
+  setServers(dnsServers);
+}
+
 const app = require("./app");
 const connectDB = require("./config/db");
-const { port } = require("./config/env");
 
 async function start() {
   await connectDB();

@@ -18,7 +18,7 @@ cp .env.example .env   # then fill in MONGO_URI, JWT_SECRET, SUPER_ADMIN_EMAIL/P
 npm run dev            # or: npm start
 ```
 
-Server runs on `http://localhost:5000` by default. Health check: `GET /health`.
+Server runs on `http://localhost:5001` with the example environment file (or `5000` if `PORT` is omitted). Health check: `GET /health`.
 
 ## Roles
 - `SUPER_ADMIN` - static credentials from `.env` (no DB record, no signup). Creates and lists organizations.
@@ -71,33 +71,33 @@ A feature key that has not been created yet is treated as `enabled: false` rathe
 
 ```bash
 # 1. Super Admin login
-curl -X POST http://localhost:5000/api/auth/login \
+curl -X POST http://localhost:5001/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email":"superadmin@byepo.com","password":"SuperSecret123"}'
 
 # 2. Create an organization (use the token from step 1)
-curl -X POST http://localhost:5000/api/organizations \
+curl -X POST http://localhost:5001/api/organizations \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer <SUPER_ADMIN_TOKEN>" \
   -d '{"name":"Acme Corp"}'
 
 # 3. Org Admin signup (use the organizationId returned in step 2)
-curl -X POST http://localhost:5000/api/auth/signup \
+curl -X POST http://localhost:5001/api/auth/signup \
   -H "Content-Type: application/json" \
   -d '{"name":"Alice","email":"alice@acme.com","password":"password123","role":"ORG_ADMIN","organizationId":"<ORG_ID>"}'
 
 # 4. Create a feature flag (use the token from step 3)
-curl -X POST http://localhost:5000/api/features \
+curl -X POST http://localhost:5001/api/features \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer <ORG_ADMIN_TOKEN>" \
   -d '{"featureKey":"NEW_DASHBOARD","enabled":true}'
 
 # 5. End User signup + check
-curl -X POST http://localhost:5000/api/auth/signup \
+curl -X POST http://localhost:5001/api/auth/signup \
   -H "Content-Type: application/json" \
   -d '{"name":"Bob","email":"bob@acme.com","password":"password123","role":"END_USER","organizationId":"<ORG_ID>"}'
 
-curl -X POST http://localhost:5000/api/features/check \
+curl -X POST http://localhost:5001/api/features/check \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer <END_USER_TOKEN>" \
   -d '{"featureKey":"NEW_DASHBOARD"}'
