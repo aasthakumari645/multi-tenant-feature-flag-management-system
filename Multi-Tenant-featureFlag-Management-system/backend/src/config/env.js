@@ -3,6 +3,13 @@ require("dotenv").config();
 module.exports = {
   port: process.env.PORT || 5000,
   mongoUri: process.env.MONGO_URI,
+  frontendOrigins: (
+    process.env.FRONTEND_ORIGINS ||
+    "https://multi-tenant-feature-flag-managemen-five.vercel.app"
+  )
+    .split(",")
+    .map((origin) => origin.trim().replace(/\/$/, ""))
+    .filter(Boolean),
   dnsServers: (process.env.DNS_SERVERS || "")
     .split(",")
     .map((server) => server.trim())
