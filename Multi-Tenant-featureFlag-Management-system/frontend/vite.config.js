@@ -8,7 +8,7 @@ export default defineConfig({
     proxy: {
       '/api': {
         //backend server address
-        target: 'http://localhost:5001',
+        target: 'https://multi-tenant-feature-flag-managemen-coral.vercel.app/',
         changeOrigin: true,
       },
     },
